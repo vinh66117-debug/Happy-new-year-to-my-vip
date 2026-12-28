@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Năm Mới</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a0b2e, #3b0a45, #120024);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+    .btn {
+      padding: 16px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(255, 77, 109, 0.7);
+    }
+    #messageBox {
+      display: none;
+      max-width: 600px;
+      animation: fadeIn 1s ease forwards;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      color: #ffd166;
+      text-shadow: 0 0 20px rgba(255, 209, 102, 0.6);
+    }
+    p {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: #ffe5ec;
+    }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: #ff4d6d;
+      font-size: 20px;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      z-index: 1;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="btn" id="openBtn">🎁 Bấm vào đây đi ✨</button>
+
+  <div id="messageBox">
+    <h1>🎉 Happy New Year! 🎉</h1>
+    <p id="wishText"></p>
+  </div>
+
+  <script>
+    const loiChuc = "Đang học tiếng nhật để qua bển đỡ phải nói tiếng anh=))))";
+
+    const openBtn = document.getElementById('openBtn');
+    const messageBox = document.getElementById('messageBox');
+    const wishText = document.getElementById('wishText');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = ['❤️', '💖', '💕', '💗'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+      heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    openBtn.addEventListener('click', () => {
+      openBtn.style.display = 'none';
+      wishText.textContent = loiChuc;
+      messageBox.style.display = 'block';
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+      setInterval(createHeart, 250);
+    });
+  </script>
+
+</body>
+</html>
